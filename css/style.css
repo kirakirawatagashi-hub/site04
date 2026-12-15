@@ -1,0 +1,865 @@
+@charset "utf-8";
+
+
+
+/* ========================================
+  カラー・共通設定
+======================================== */
+
+:root {
+  --main-color: #91c5a5;
+  --light-green: #e4efe3;
+  --deep-green: #47755c;
+  --base-color: #fcfaf3;
+  --accent-color: #f7d879;
+  --text-color: #41483f;
+  --white: #ffffff;
+}
+
+
+
+body {
+  font-family: "Zen Maru Gothic", sans-serif;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+  background-color: var(--base-color);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   ヘッダー
+======================================== */
+
+.site-header {
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 20px;
+  background-color: transparent;
+  position: absolute;
+}
+
+/* ロゴ */
+
+.logo {
+  display: block;
+}
+
+.logo img {
+  width: 250px;
+  height: auto;
+  padding-left: 20%;
+}
+
+/* グローバルナビゲーション */
+
+.global-nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 30px;
+}
+
+.global-nav {
+  margin-left: auto;
+   transform: translateY(-55px);
+}
+
+.global-nav a {
+  font-size: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.global-nav a:hover {
+  color: var(--deep-green);
+}
+
+/* お問い合わせ */
+
+.header-contact {
+  text-align: center;
+  padding-right: 50px;
+   transform: translateY(-55px);
+}
+
+.header-contact small {
+  display: block;
+  font-size: 15px;
+}
+
+.phone {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--deep-green);
+  letter-spacing: 0.05em;
+}
+
+
+/* ========================================
+   メインビジュアル
+======================================== */
+
+.hero {
+  position: relative;
+  min-height: 910px;
+  isolation: isolate;
+}
+
+/* メインビジュアルの写真 */
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.65),
+    rgba(255, 255, 255, 0) 65%
+  );
+}
+
+/* キャッチコピー */
+
+.hero-copy {
+  position: absolute;
+  top: 35%;
+  left: 6%;
+  color: var(--text-color);
+}
+
+.hero-copy h1 {
+  margin-bottom: 32px;
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 600;
+  line-height: 1.8;
+  letter-spacing: 0.08em;
+}
+
+/* 予約ボタン */
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 28px;
+  background-color: var(--accent-color);
+  color: var(--white);
+  border-radius: 50px;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.button::after {
+  content: "";
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.button:hover {
+  background-color: #f9e5a3;
+  transform: translateY(-3px);
+}
+
+
+/* ========================================
+ 診療時間表
+======================================== */
+
+.clinic-hours {
+  position: absolute;
+  right: 0;
+  bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 650px;
+  max-width: 100%;
+  padding: 24px 32px;
+  background-color: var(--white);
+  border-radius: 24px 0 0 24px;
+}
+
+/* 縦書きの診療時間 */
+
+.hours-title {
+  flex-shrink: 0;
+  writing-mode: vertical-rl;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  padding-right: 18px;
+  border-right: 1px solid #b5c9b8;
+  color: var(--deep-green);
+}
+
+.hours-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 診療時間テーブル */
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 20px;
+}
+
+.hours-table th,
+.hours-table td {
+  padding: 10px 4px;
+  text-align: center;
+  border-bottom: 1px solid #b5c9b8;
+}
+
+.hours-table th {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.hours-table td {
+  color: var(--deep-green);
+}
+
+/* 住所・アクセス */
+
+.clinic-address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 15px;
+}
+
+.clinic-address a {
+  display: inline-block;
+  padding: 3px 16px;
+  color: var(--deep-green);
+  border: 1px solid var(--deep-green);
+  border-radius: 30px;
+  transition: 0.3s ease;
+}
+
+.clinic-address a:hover {
+  color: var(--white);
+  background-color: var(--deep-green);
+}
+
+/* ========================================
+   サブヘッダー
+======================================== */
+.sub-nav {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  position: sticky;
+  top: 0px;
+  background-color: var(--light-green);
+  border-radius:20px;
+  font-size: 18px;
+}
+
+.sub-logo {
+  display: block;
+  width: 100%;
+}
+
+.sub-logo img {
+  display: block;
+  width: 140px;
+  height: auto;
+  margin: 0 auto;
+  padding-top: 24px;
+}
+
+.sub-nav ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.sub-nav a {
+  font-weight: 500;
+  color: var(--text-color);
+  transition: opacity 0.5s ease;
+}
+
+
+.sub-nav a:hover {
+  opacity: 0.6;
+}
+
+.sub-contact {
+  color: var(--deep-green);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 100%;
+  text-align: center;
+  margin-top: 24px;
+  margin-bottom: 30px;
+}
+
+.sub-contact small {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.sub-contact strong {
+  display: block;
+  font-size: 25px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ========================================
+ コンテンツ共通設定
+======================================== */
+.content-wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 265px;
+  align-items: start;
+  padding-left: 132px;
+  column-gap: 132px;
+}
+
+.page-content {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+/* セクションの見出し */
+
+.heading {
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+.heading h2 {
+  margin-bottom: 24px;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--deep-green);
+}
+
+.heading p {
+  line-height: 2;
+}
+
+
+.eyebrow {
+  margin-bottom: 8px;
+
+  color: var(--deep-green);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+}
+
+/* テキストリンク */
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 24px;
+  padding: 8px 0;
+  color: var(--deep-green);
+  font-size: 14px;
+  font-weight: 600;
+
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.3s ease;
+}
+
+.text-link:hover {
+  opacity: 0.6;
+}
+
+.text-link.center {
+  display: table;
+  margin: 40px auto 0;
+}
+
+
+/* ========================================
+  当院について
+======================================== */
+
+.about {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: start;
+  gap: 35px;
+  margin-top: 50px;
+}
+
+
+.about h2 {
+  font-size: clamp(24px, 2.5vw, 36px);
+  transform: translateY(-10px);
+  font-weight: 600;
+  line-height: 2;
+  letter-spacing: 0.10em;
+  color: var(--deep-green);
+}
+
+
+/* 横長の写真 */
+.about-photo-wide {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* 縦長の写真 */
+.about-photo-tall {
+  width: 100%;
+  height: 530px;
+  object-fit: cover;
+  border-radius: 15px;
+  /* border-radius: 150px 150px 20px 20px; */
+}
+
+.about-images {
+  width: 100%;
+}
+
+
+
+/* ========================================
+ 当院の特徴
+======================================== */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.feature-grid article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 24px;
+}
+
+/* 特徴の番号 */
+.feature-grid article > span {
+  position: absolute;
+  display: flex;
+  top: -20px;
+  left: 16px;
+  z-index: 1;
+  font-family: var(--font-mincho);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--main-color);
+}
+
+/* 特徴の写真 */
+
+.feature-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* 特徴の見出し */
+
+.feature-grid h3 {
+  margin-top: 24px;
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--deep-green);
+}
+
+.feature-grid p {
+  margin-bottom: 24px;
+  font-size: 14px;
+  line-height: 2;
+   color: var(--font-color);
+}
+
+/* 診療内容へのリンク */
+
+.pill-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding: 8px 20px;
+  font-size: 13px;
+  color: var(--deep-green);
+  background-color: var(--white);
+  border: 1px solid var(--deep-green);
+  border-radius: 30px;
+  transition: 0.3s ease;
+}
+
+.pill-link::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.pill-link:hover {
+  background-color: var(--deep-green);
+  color: var(--white);
+}
+
+
+/* ========================================
+  診療内容・歯型メニュー
+======================================== */
+
+.services {
+  position: relative;
+  isolation: isolate;
+  margin-top: 80px;
+}
+
+/* 診療内容セクションの背景 */
+
+.services::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -4%;
+  background-color: var(--light-green);
+  border-radius: 20px;
+}
+
+/* 歯型メニューの並び */
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+/* 歯型の背景 */
+
+.service-grid a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  aspect-ratio: 1 / 1.1;
+  padding: 20px 12px 48px;
+  background-image: url("../images/hagata.svg");
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  color: var(--text-color);
+  transition: transform 0.3s ease;
+}
+
+/* 歯型の上に重ねるSVGアイコン */
+.service-grid img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+/* 診療メニューの文字 */
+
+.service-grid b {
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.5;
+}
+
+
+
+/* ホバーアニメーション */
+
+.service-grid a:hover,
+.service-grid a:focus-visible {
+  transform: translateY(-6px);
+}
+
+.service-grid a:hover img,
+.service-grid a:focus-visible img {
+  transform: scale(1.08);
+}
+
+
+/* ========================================
+お知らせ
+======================================== */
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 80px;
+}
+
+.news-grid article {
+  overflow: hidden;
+  min-width: 0;
+  padding: 24px;
+  background-color: var(--white);
+  border-radius: 16px;
+}
+
+/* 日付 */
+
+.news-grid time {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--deep-green);
+}
+
+
+.news-grid-image {
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+
+.news-grid article:hover .news-grid-image img {
+  transform:  translateY(-5px);
+}
+
+
+.news-grid article > div {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 20px;
+  background-color: var(--light-green);
+  background-position: center;
+  background-size: cover;
+  border-radius: 8px;
+}
+
+
+
+.news-grid h3 {
+  margin-bottom: 12px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.news-grid p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+/* ========================================
+  フッター
+======================================== */
+
+.site-footer {
+  padding: 60px 6% 24px;
+  background-color: var(--light-green);
+  margin-top: 30px;
+  gap: 20px;
+}
+
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 56px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.footer-hours {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  padding: 24px 20px;
+  margin: 24px 0;
+  background-color: var(--white);
+  border-radius: 20px;
+}
+
+
+.site-footer .hours-title {
+  font-size: 16px;
+}
+
+.site-footer .hours-table {
+  font-size: 15px;
+}
+
+/* フッターロゴ */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 5px;
+}
+
+.footer-logo img {
+  width: 350px;
+  height: auto;
+  padding-left: 20%;
+}
+
+
+.footer-logo small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* お問い合わせ */
+
+.footer-label {
+  font-size: 20px;
+}
+
+.site-footer .phone {
+  margin-bottom: 10px;
+  font-size: 45px;
+}
+
+.site-footer .button {
+  margin-bottom: 24px;
+}
+
+/* 住所 */
+
+.site-footer address {
+  font-style: normal;
+  font-size: 14px;
+  line-height: 2;
+  margin-top: 20px;
+}
+
+/* 地図 */
+
+.map {
+  width: 100%;
+  height: 580px;
+  transform: translateY(85px);
+  /* border-radius: 20px; */
+  overflow: hidden;
+}
+
+.map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.map span {
+  color: var(--deep-green);
+  font-weight: 600;
+}
+
+.map small {
+  font-size: 12px;
+}
+
+.map b {
+  color: var(--deep-green);
+  font-size: 24px;
+}
+
+/* コピーライト */
+
+.copyright {
+  display: block;
+  margin-top: 30px;
+  font-size: 12px;
+  text-align: center;
+}
+
+
+
+
